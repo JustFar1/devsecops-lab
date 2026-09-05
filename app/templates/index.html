@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Catalog - TechStore{% endblock %}
+{% block content %}
+  <form class="search-box" method="get" action="{{ url_for('main.index') }}">
+    <input type="text" name="q" placeholder="Search products..." value="{{ q }}">
+  </form>
+
+  <div class="grid">
+    {% for p in products %}
+      <div class="card">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description }}</p>
+        <p class="price">${{ "%.2f"|format(p.price) }}</p>
+        {% if current_user.is_authenticated %}
+          <a class="btn" href="{{ url_for('main.new_order', product_id=p.id) }}">Order</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <p>No products found.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Register - TechStore{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Create account</h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label>{{ form.username.label }}</label>
+      {{ form.username() }}
+      {% for e in form.username.errors %}<p class="flash flash-error">{{ e }}</p>{% endfor %}
+
+      <label>{{ form.email.label }}</label>
+      {{ form.email() }}
+      {% for e in form.email.errors %}<p class="flash flash-error">{{ e }}</p>{% endfor %}
+
+      <label>{{ form.password.label }}</label>
+      {{ form.password() }}
+      {% for e in form.password.errors %}<p class="flash flash-error">{{ e }}</p>{% endfor %}
+
+      <label>{{ form.confirm.label }}</label>
+      {{ form.confirm() }}
+      {% for e in form.confirm.errors %}<p class="flash flash-error">{{ e }}</p>{% endfor %}
+
+      {{ form.submit(class="btn") }}
+    </form>
+  </div>
+{% endblock %}

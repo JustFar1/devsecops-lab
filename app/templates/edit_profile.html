@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit profile - TechStore{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Edit profile</h2>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label>{{ form.bio.label }}</label>
+      {{ form.bio() }}
+      {{ form.submit(class="btn") }}
+    </form>
+  </div>
+{% endblock %}

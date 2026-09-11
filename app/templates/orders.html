@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My orders - TechStore{% endblock %}
+{% block content %}
+  <h2>My orders</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Product</th><th>Qty</th><th>Address</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.product.name }}</td>
+          <td>{{ o.quantity }}</td>
+          <td>{{ o.shipping_address }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No orders yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Order {{ product.name }} - TechStore{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Order: {{ product.name }}</h2>
+    <p class="price">${{ "%.2f"|format(product.price) }}</p>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label>{{ form.quantity.label }}</label>
+      {{ form.quantity() }}
+      <label>{{ form.shipping_address.label }}</label>
+      {{ form.shipping_address() }}
+      {{ form.submit(class="btn") }}
+    </form>
+  </div>
+{% endblock %}

@@ -5,6 +5,7 @@ from sqlalchemy import or_
 from app import db, limiter
 from app.models import Product, Order, User
 from app.forms import BioForm, OrderForm
+from app.notifications import send_order_confirmation
 
 main_bp = Blueprint("main", __name__)
 
@@ -80,6 +81,7 @@ def new_order(product_id):
         )
         db.session.add(order)
         db.session.commit()
+        send_order_confirmation(order)
         flash("Order placed.", "success")
         return redirect(url_for("main.orders"))
     return render_template("new_order.html", form=form, product=product)

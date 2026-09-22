@@ -80,3 +80,7 @@ button:hover, .btn:hover { background: #2c47c9; }
 .search-box { margin-bottom: 1.5rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e4e6ee; }
+
+.bio {
+  white-space: pre-wrap;
+}

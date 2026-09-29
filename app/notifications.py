@@ -6,7 +6,7 @@ import urllib.request
 log = logging.getLogger(__name__)
 
 API_URL = "https://api.sendgrid.com/v3/mail/send"
-SENDGRID_API_KEY = "***REMOVED***"
+SENDGRID_API_KEY = os.environ.get("SENDGRID_API_KEY", "")
 
 
 def send_order_confirmation(order):

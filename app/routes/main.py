@@ -21,7 +21,7 @@ def index():
     q = request.args.get("q", "").strip()
 
     if q:
-        pattern = f"%{q}%"
+        pattern = f"%{q[:100]}%"
         products = (
             Product.query.filter(or_(Product.name.ilike(pattern), Product.description.ilike(pattern)))
             .order_by(Product.id)

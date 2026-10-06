@@ -84,3 +84,7 @@ th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e4e6ee; }
 .bio {
   white-space: pre-wrap;
 }
+
+.price {
+  font-weight: 600;
+}

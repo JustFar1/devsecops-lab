@@ -21,3 +21,12 @@ python run.py
 | `SENDGRID_API_KEY` | ключ SendGrid для писем о заказах |
 | `FORCE_HTTPS` | `0` — не перенаправлять на HTTPS (за прокси) |
 | `USE_TLS` | `0` — запуск без собственного сертификата |
+
+## Docker
+
+```bash
+docker build -t techstore .
+docker run -d -p 5000:5000 -e SECRET_KEY=... techstore
+```
+
+Приложение отвечает на http://127.0.0.1:5000.

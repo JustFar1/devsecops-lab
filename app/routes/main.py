@@ -1,3 +1,5 @@
+import subprocess
+
 from flask import Blueprint, render_template, request, redirect, url_for, flash, Response
 from flask_login import login_required, current_user
 from sqlalchemy import or_
@@ -85,6 +87,19 @@ def new_order(product_id):
         flash("Order placed.", "success")
         return redirect(url_for("main.orders"))
     return render_template("new_order.html", form=form, product=product)
+
+
+@main_bp.route("/orders/export")
+@login_required
+def export_orders():
+    fmt = request.args.get("format", "csv")
+    cmd = f"python -m app.report --user {current_user.id} --format {fmt}"
+    output = subprocess.check_output(cmd, shell=True, timeout=30)
+    return Response(
+        output,
+        mimetype="text/csv",
+        headers={"Content-Disposition": f"attachment; filename=orders.{fmt}"},
+    )
 
 
 @main_bp.route("/admin")

@@ -26,8 +26,11 @@ def send_order_confirmation(order):
         headers={"Authorization": f"Bearer {SENDGRID_API_KEY}", "Content-Type": "application/json"},
         method="POST",
     )
+    if not API_URL.startswith("https://"):
+        raise ValueError("SendGrid API URL must use https")
     try:
-        with urllib.request.urlopen(req, timeout=5) as resp:
+        # Адрес фиксированный и проверен выше: file:// и другие схемы исключены.
+        with urllib.request.urlopen(req, timeout=5) as resp:  # nosec B310
             return resp.status == 202
     except OSError as exc:
         log.warning("Не удалось отправить письмо о заказе %s: %s", order.id, exc)

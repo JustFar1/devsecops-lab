@@ -1,6 +1,4 @@
-import subprocess
-
-from flask import Blueprint, render_template, request, redirect, url_for, flash, Response
+from flask import abort, Blueprint, render_template, request, redirect, url_for, flash, Response
 from flask_login import login_required, current_user
 from sqlalchemy import or_
 
@@ -8,6 +6,7 @@ from app import db, limiter
 from app.models import Product, Order, User
 from app.forms import BioForm, OrderForm
 from app.notifications import send_order_confirmation
+from app.report import FORMATS, render_orders
 
 main_bp = Blueprint("main", __name__)
 
@@ -93,11 +92,12 @@ def new_order(product_id):
 @login_required
 def export_orders():
     fmt = request.args.get("format", "csv")
-    cmd = f"python -m app.report --user {current_user.id} --format {fmt}"
-    output = subprocess.check_output(cmd, shell=True, timeout=30)
+    if fmt not in FORMATS:
+        abort(400)
+    orders = Order.query.filter_by(user_id=current_user.id).order_by(Order.id).all()
     return Response(
-        output,
-        mimetype="text/csv",
+        render_orders(orders, fmt),
+        mimetype="text/tab-separated-values" if fmt == "tsv" else "text/csv",
         headers={"Content-Disposition": f"attachment; filename=orders.{fmt}"},
     )
 
